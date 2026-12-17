@@ -36,6 +36,7 @@ import eu.kanade.presentation.manga.DuplicateMangaDialog
 import eu.kanade.presentation.manga.EditCoverAction
 import eu.kanade.presentation.manga.MangaScreen
 import eu.kanade.presentation.manga.SimilarNovelsDialog
+import eu.kanade.tachiyomi.ui.manga.merge.MergeScreen
 import eu.kanade.presentation.manga.components.DeleteChaptersDialog
 import eu.kanade.presentation.manga.components.MangaCoverDialog
 import eu.kanade.presentation.manga.components.RemoveChaptersFromDbDialog
@@ -314,7 +315,7 @@ class MangaScreen(
                         onOpenManga = { navigator.push(MangaScreen(it.id)) },
                         onMigrate = { viewModel.showMigrateDialog(it) },
                         onMerge = { duplicate ->
-                            viewModel.mergeManga(duplicate)
+                            navigator.push(MergeScreen(dialog.manga))
                         },
                         canAddAnyway = dialog.canAddAnyway,
                     )
