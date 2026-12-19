@@ -8,8 +8,9 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import eu.kanade.presentation.manga.merge.MergeScreenContent
 import tachiyomi.domain.manga.model.Manga
-import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 
 class MergeScreen(
     private val manga: Manga,
@@ -17,8 +18,8 @@ class MergeScreen(
     @Composable
     override fun Content() {
         val navigator = LocalNavigator.currentOrThrow
-        val viewModel: MergeViewModel = viewModel(factory = androidx.lifecycle.viewmodel.compose.viewModelFactory {
-            androidx.lifecycle.viewmodel.initializer {
+        val viewModel: MergeViewModel = viewModel(factory = viewModelFactory {
+            initializer {
                 MergeViewModel(manga)
             }
         })
