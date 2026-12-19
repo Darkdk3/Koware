@@ -12,10 +12,11 @@ plugins {
     alias(mihonx.plugins.android.application)
     alias(mihonx.plugins.compose)
     alias(mihonx.plugins.spotless)
-    alias(libs.plugins.aboutLibraries)
     alias(libs.plugins.androidx.baselineProfile)
     alias(libs.plugins.kotlin.serialization)
 }
+
+apply(plugin = "com.mikepenz.aboutlibraries.plugin")
 
 if (Config.includeTelemetry) {
     pluginManager.apply {

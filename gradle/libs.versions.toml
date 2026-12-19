@@ -1,5 +1,5 @@
 [versions]
-aboutLibraries = "15.0.4"
+aboutLibraries = "15.3.0"
 android-desugar = "2.1.5"
 android-gradle = "9.3.1"
 androidx-activity-compose = "1.13.0"
@@ -204,7 +204,6 @@ xmlutil-core = { module = "io.github.pdvrieze.xmlutil:core-android", version.ref
 xmlutil-serialization = { module = "io.github.pdvrieze.xmlutil:serialization", version.ref = "xmlutil" }
 
 [plugins]
-aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 android-application = { id = "com.android.application", version.ref = "android-gradle" }
 android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "android-gradle" }
 android-library = { id = "com.android.library", version.ref = "android-gradle" }

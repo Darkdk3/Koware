@@ -1,11 +1,16 @@
 buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
     dependencies {
         classpath(libs.kotlin.gradle)
+        classpath("com.mikepenz.aboutlibraries.plugin:aboutlibraries-plugin:15.3.0")
     }
 }
 
 plugins {
-    alias(libs.plugins.aboutLibraries) apply false
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.kmp.library) apply false
     alias(libs.plugins.android.library) apply false
