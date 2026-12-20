@@ -128,9 +128,9 @@ jobs:
             echo
             echo "Automated nightly build from commit ${GITHUB_SHA}."
             echo
-            echo "Signed with Android's default debug keystore (this fork doesn't have"
-            echo "the upstream signing secrets) — installable, but Android will treat"
-            echo "it as a different signing identity than any store-signed version."
+            echo "This nightly uses a new package ID to avoid a signing-key mismatch"
+            echo "with earlier nightlies. It installs alongside older nightlies; export"
+            echo "your data from the old app and import it into the new installation."
           } > release_body.md
           cat release_body.md
 
