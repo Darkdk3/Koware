@@ -110,7 +110,7 @@ android {
 
         create("nightly") {
             initWith(release)
-            applicationIdSuffix = ".nightly"
+            applicationIdSuffix = ".nightly2"
             versionNameSuffix = debug.versionNameSuffix
             signingConfig = debug.signingConfig
             matchingFallbacks.addAll(commonMatchingFallbacks)
