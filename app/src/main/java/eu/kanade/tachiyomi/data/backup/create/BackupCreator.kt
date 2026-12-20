@@ -75,7 +75,7 @@ class BackupCreator(
             file = if (isAutoBackup) {
                 val dir = UniFile.fromUri(context, uri)
 
-                dir?.listFiles { _, filename -> FILENAME_REGEX.matches(filename) }
+                dir?.listFiles { _, filename -> isAutoBackupFilename(filename) }
                     .orEmpty()
                     .sortedByDescending { it.name }
                     .drop(MAX_AUTO_BACKUPS - 1)
@@ -382,9 +382,14 @@ class BackupCreator(
 
     companion object {
         private const val MAX_AUTO_BACKUPS: Int = 4
+        private const val LEGACY_NIGHTLY_APPLICATION_ID = "app.Koware.nightly"
 
-        private val FILENAME_REGEX =
-            """${BuildConfig.APPLICATION_ID}_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}.tachibk""".toRegex()
+        private val FILENAME_REGEX = Regex(
+            """(?:${Regex.escape(BuildConfig.APPLICATION_ID)}|${Regex.escape(LEGACY_NIGHTLY_APPLICATION_ID)})_""" +
+                """\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.tachibk""",
+        )
+
+        internal fun isAutoBackupFilename(filename: String): Boolean = FILENAME_REGEX.matches(filename)
 
         fun getFilename(): String {
             val date = SimpleDateFormat(
