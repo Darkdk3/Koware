@@ -315,7 +315,7 @@ class MangaScreen(
                         onOpenManga = { navigator.push(MangaScreen(it.id)) },
                         onMigrate = { viewModel.showMigrateDialog(it) },
                         onMerge = { duplicate ->
-                            navigator.push(MergeScreen(dialog.manga))
+                            navigator.push(MergeScreen(dialog.manga, duplicate))
                         },
                         canAddAnyway = dialog.canAddAnyway,
                     )
